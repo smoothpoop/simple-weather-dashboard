@@ -4,7 +4,7 @@ A sleek, responsive, and lightweight real-time weather dashboard for Malaysia po
 
 Built with pure **HTML5, Vanilla CSS3, and modern JavaScript (ES6+ Fetch API)** — no heavy frameworks or external dependencies required.
 
-PS: I'm vibe coding for this, just to feel the bearing 1st after leave coding for quite some time. I do apologize if there's any plagiarism.
+PS: I'm vibe coding for this, just to feel the bearing 1st after leave coding for long time. I do apologize if there's any plagiarism.
 
 ---
 

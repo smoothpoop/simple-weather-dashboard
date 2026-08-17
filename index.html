@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paparan Cuaca Malaysia</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- 1. Marquee Alert Banner -->
+  <div id="marqueeContainer" class="marquee-wrapper">
+    <div class="marquee-label">⚠️ AMARAN MET MALAYSIA</div>
+    <div class="marquee-track">
+      <div id="marqueeContent" class="marquee-content">
+        <span class="marquee-item">Memuatkan amaran cuaca terkini...</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <span class="brand-badge">API Terbuka Rasmi MET Malaysia</span>
+        <h1>Cuaca Malaysia</h1>
+        <p class="subtitle">Ramalan cuaca bagi setiap negeri/daerah secara langsung beserta amaran</p>
+      </div>
+
+      <!-- State Selector Dropdown -->
+      <div class="selector-card">
+        <label for="stateSelect" class="selector-label">Pilih Negeri (Select State)</label>
+        <select id="stateSelect" class="custom-select">
+          <option value="Kuala Lumpur">Kuala Lumpur</option>
+          <option value="Selangor">Selangor</option>
+          <option value="Pulau Pinang">Pulau Pinang (Penang)</option>
+          <option value="Johor">Johor</option>
+          <option value="Perak">Perak</option>
+          <option value="Kedah">Kedah</option>
+          <option value="Melaka">Melaka</option>
+          <option value="Negeri Sembilan">Negeri Sembilan</option>
+          <option value="Pahang">Pahang</option>
+          <option value="Kelantan">Kelantan</option>
+          <option value="Terengganu">Terengganu</option>
+          <option value="Perlis">Perlis</option>
+          <option value="Sabah">Sabah</option>
+          <option value="Sarawak">Sarawak</option>
+          <option value="Putrajaya">Putrajaya</option>
+          <option value="Labuan">Labuan</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Loading Indicator -->
+    <div id="loadingIndicator" class="loading-state hidden">
+      <div class="spinner"></div>
+      <p>Mengambil data ramalan cuaca...</p>
+    </div>
+
+    <!-- Error State Banner -->
+    <div id="errorBanner" class="error-banner hidden">
+      <p id="errorMessage">Unable to fetch weather data.</p>
+    </div>
+
+    <!-- Main Dashboard Content -->
+    <main id="dashboardContent" class="dashboard-content">
+      
+      <!-- Current Weather Overview -->
+      <section class="current-weather-card">
+        <div class="card-header">
+          <div>
+            <span class="state-tag">State Overview</span>
+            <h2 id="currentLocationName">--</h2>
+            <p id="currentDate" class="date-text">--</p>
+          </div>
+          <div id="currentWeatherIcon" class="weather-icon-large">☀️</div>
+        </div>
+
+        <div class="current-temp-container">
+          <div class="temp-display">
+            <span id="currentMaxTemp" class="temp-val">--</span>
+            <span class="temp-unit">°C</span>
+          </div>
+          <div class="temp-range">
+            <span>Suhu Minimum: <strong id="currentMinTemp">--°C</strong></span>
+            <span>Suhu Maksimum: <strong id="currentMaxTempSub">--°C</strong></span>
+          </div>
+        </div>
+
+        <div class="forecast-summary-box">
+          <span class="summary-label">Ringkasan Cuaca Hari Ini</span>
+          <p id="currentSummary" class="summary-text">--</p>
+        </div>
+
+        <div class="day-breakdown-grid">
+          <div class="breakdown-item">
+            <span class="period-title">🌅 Pagi</span>
+            <p id="morningForecast" class="period-forecast">--</p>
+          </div>
+          <div class="breakdown-item">
+            <span class="period-title">☀️ Petang</span>
+            <p id="afternoonForecast" class="period-forecast">--</p>
+          </div>
+          <div class="breakdown-item">
+            <span class="period-title">🌙 Malam</span>
+            <p id="nightForecast" class="period-forecast">--</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Slideshow / Carousel 7-Day Forecast -->
+      <section class="slideshow-section">
+        <div class="section-header">
+          <div>
+            <h3 class="section-title">Ramalan 7 Hari</h3>
+            <p class="section-subtitle">Gunakan butang navigasi untuk melihat hari seterusnya</p>
+          </div>
+          <div class="carousel-controls">
+            <button id="prevSlideBtn" class="carousel-btn" aria-label="Previous Day">‹</button>
+            <button id="nextSlideBtn" class="carousel-btn" aria-label="Next Day">›</button>
+          </div>
+        </div>
+
+        <div class="carousel-container">
+          <div id="carouselTrack" class="carousel-track">
+            <!-- Dynamic Slides injected by app.js -->
+          </div>
+        </div>
+
+        <!-- Carousel Dots -->
+        <div id="carouselDots" class="carousel-dots"></div>
+      </section>
+
+      <!-- 3. District View Section -->
+      <section class="district-section">
+        <div class="section-header">
+          <div>
+            <h3 class="section-title">Tinjauan Daerah (District Forecasts)</h3>
+            <p id="districtSubtitle" class="section-subtitle">Memaparkan daerah di negeri yang dipilih</p>
+          </div>
+        </div>
+
+        <div id="districtGrid" class="district-grid">
+          <!-- Dynamic District Cards injected by app.js -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Data bersumberkan dari <a href="https://developer.data.gov.my/realtime-api/weather" target="_blank" rel="noopener noreferrer">data.gov.my</a> & Jabatan Meteorologi Malaysia (MET Malaysia).</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

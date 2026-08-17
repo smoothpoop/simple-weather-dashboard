@@ -10,7 +10,7 @@ PS: I'm vibe coding for this, just to feel the bearing 1st after leave coding fo
 
 ## 📸 Preview
 
-> 💡 *Add your project screenshot or GIF preview here (`assets/preview.png`)*
+<img width="1208" height="2249" alt="preview" src="https://github.com/user-attachments/assets/140fde47-f40a-4fac-9214-ac0418319e37" />
 
 ---
 
